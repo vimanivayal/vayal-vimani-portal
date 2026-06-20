@@ -123,13 +123,16 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 import { WhatsAppFAB } from "../components/WhatsAppFAB";
+import { LanguageProvider } from "../lib/i18n";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
-      <WhatsAppFAB />
+      <LanguageProvider>
+        <Outlet />
+        <WhatsAppFAB />
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

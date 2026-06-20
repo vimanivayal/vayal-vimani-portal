@@ -17,6 +17,7 @@ export type BookingPayload = {
   notes?: string;
   latitude?: string;
   longitude?: string;
+  serviceType?: string;
 };
 
 export type BookingResponse = { success: boolean; bookingId?: string; message?: string };

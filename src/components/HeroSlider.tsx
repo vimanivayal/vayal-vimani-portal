@@ -4,34 +4,38 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import hero1 from "@/assets/hero-drone-1.jpg";
 import hero2 from "@/assets/hero-drone-2.jpg";
 import hero3 from "@/assets/hero-drone-3.jpg";
-
-const slides = [
-  {
-    img: hero1,
-    eyebrow: "Precision Agriculture",
-    title: "Spray smarter. Grow stronger.",
-    sub: "On-demand drone spraying that saves up to 90% water and 30% chemicals.",
-  },
-  {
-    img: hero2,
-    eyebrow: "For Every Farmer",
-    title: "Modern drones, traditional care.",
-    sub: "Trained pilots and farmer-first service across every village we fly.",
-  },
-  {
-    img: hero3,
-    eyebrow: "Faster than Manual",
-    title: "An acre in 7 minutes flat.",
-    sub: "Cover more land in less time — no labour shortages, no overspray.",
-  },
-];
+import { useLanguage } from "../lib/i18n";
 
 export function HeroSlider({ onBook }: { onBook: () => void }) {
   const [i, setI] = useState(0);
+  const { t } = useLanguage();
+
+  const slides = [
+    {
+      img: hero1,
+      eyebrow: t("hero_eyebrow_1"),
+      title: t("hero_title_1"),
+      sub: t("hero_sub_1"),
+    },
+    {
+      img: hero2,
+      eyebrow: t("hero_eyebrow_2"),
+      title: t("hero_title_2"),
+      sub: t("hero_sub_2"),
+    },
+    {
+      img: hero3,
+      eyebrow: t("hero_eyebrow_3"),
+      title: t("hero_title_3"),
+      sub: t("hero_sub_3"),
+    },
+  ];
+
   useEffect(() => {
-    const t = setInterval(() => setI((x) => (x + 1) % slides.length), 6000);
-    return () => clearInterval(t);
-  }, []);
+    const interval = setInterval(() => setI((x) => (x + 1) % slides.length), 6000);
+    return () => clearInterval(interval);
+  }, [slides.length]);
+
   const go = (d: number) => setI((x) => (x + d + slides.length) % slides.length);
   const s = slides[i];
 
@@ -70,18 +74,18 @@ export function HeroSlider({ onBook }: { onBook: () => void }) {
             </h1>
             <p className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">{s.sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                onClick={onBook}
-                className="btn-accent inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold sm:text-base"
-              >
-                Book a Spray <ArrowRight className="h-4 w-4" />
-              </button>
               <a
                 href="#services"
+                className="btn-accent inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold sm:text-base"
+              >
+                {t("hero_btn_services")} <ArrowRight className="h-4 w-4" />
+              </a>
+              <button
+                onClick={onBook}
                 className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 sm:text-base"
               >
-                Our Services
-              </a>
+                {t("hero_btn_book")}
+              </button>
             </div>
           </motion.div>
         </AnimatePresence>

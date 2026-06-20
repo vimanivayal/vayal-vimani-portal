@@ -2,17 +2,12 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import logoImg from "../assets/logo.png";
-
-const links = [
-  { href: "#home", label: "Home" },
-  { href: "#weather", label: "Weather" },
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-];
+import { useLanguage, type Language } from "../lib/i18n";
 
 export function Navbar({ onBook }: { onBook: () => void }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 20);
@@ -20,6 +15,12 @@ export function Navbar({ onBook }: { onBook: () => void }) {
     window.addEventListener("scroll", h);
     return () => window.removeEventListener("scroll", h);
   }, []);
+
+  const links = [
+    { href: "#home", label: t("nav_home") },
+    { href: "#about", label: t("nav_about") },
+    { href: "#services", label: t("nav_services") },
+  ];
 
   return (
     <motion.header
@@ -49,11 +50,19 @@ export function Navbar({ onBook }: { onBook: () => void }) {
               {l.label}
             </a>
           ))}
+          <select
+            value={language}
+            onChange={(e) => setLanguage(e.target.value as Language)}
+            className="ml-2 rounded-full border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted focus:outline-none cursor-pointer"
+          >
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+          </select>
           <button
             onClick={onBook}
             className="btn-primary ml-2 rounded-full px-5 py-2.5 text-sm font-semibold"
           >
-            Book Now
+            {t("nav_book_now")}
           </button>
         </div>
 
@@ -85,6 +94,22 @@ export function Navbar({ onBook }: { onBook: () => void }) {
                   {l.label}
                 </a>
               ))}
+              
+              <div className="flex items-center justify-between border-t border-border/50 px-4 py-3">
+                <span className="text-xs font-semibold uppercase text-muted-foreground">Language / மொழி</span>
+                <select
+                  value={language}
+                  onChange={(e) => {
+                    setLanguage(e.target.value as Language);
+                    setOpen(false);
+                  }}
+                  className="rounded-full border border-border bg-background px-3 py-1 text-sm font-medium text-foreground focus:outline-none"
+                >
+                  <option value="en">English</option>
+                  <option value="ta">தமிழ்</option>
+                </select>
+              </div>
+
               <button
                 onClick={() => {
                   setOpen(false);
@@ -92,7 +117,7 @@ export function Navbar({ onBook }: { onBook: () => void }) {
                 }}
                 className="btn-primary mt-2 rounded-full px-5 py-3 text-sm font-semibold"
               >
-                Book Now
+                {t("nav_book_now")}
               </button>
             </div>
           </motion.div>

@@ -1,6 +1,9 @@
 import { Leaf, Mail, Phone, MapPin } from "lucide-react";
+import { useLanguage } from "../lib/i18n";
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
@@ -12,35 +15,29 @@ export function Footer() {
             <span className="font-display text-xl font-extrabold">Vayal Vimani</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-primary-foreground/80">
-            Farmer-first drone spraying. Modern technology, traditional care — for every field,
-            every season.
+            {t("footer_desc")}
           </p>
         </div>
         <div>
           <h4 className="font-display text-sm font-bold uppercase tracking-widest text-accent">
-            Quick Links
+            {t("footer_links")}
           </h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
               <a href="#about" className="hover:text-accent">
-                About
+                {t("nav_about")}
               </a>
             </li>
             <li>
               <a href="#services" className="hover:text-accent">
-                Services
-              </a>
-            </li>
-            <li>
-              <a href="#weather" className="hover:text-accent">
-                Weather
+                {t("nav_services")}
               </a>
             </li>
           </ul>
         </div>
         <div>
           <h4 className="font-display text-sm font-bold uppercase tracking-widest text-accent">
-            Contact
+            {t("footer_contact")}
           </h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li className="flex items-center gap-2">
@@ -56,7 +53,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15 py-4 text-center text-xs text-primary-foreground/70">
-        © {new Date().getFullYear()} Vayal Vimani. All rights reserved.
+        © {new Date().getFullYear()} {t("footer_rights")}
       </div>
     </footer>
   );

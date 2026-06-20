@@ -4,8 +4,7 @@ import { useForm } from "react-hook-form";
 import { X, CheckCircle2, Loader2, CopyCheck, Phone, MapPin } from "lucide-react";
 import { submitBooking, type BookingPayload } from "@/lib/booking";
 import { LocationPicker } from "./LocationPicker";
-
-const UNITS: BookingPayload["unit"][] = ["Acres", "Cent", "Hectare", "Tank"];
+import { useLanguage } from "../lib/i18n";
 
 const today = () => {
   const d = new Date();
@@ -14,17 +13,25 @@ const today = () => {
 };
 
 export function BookingModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useLanguage();
   const {
     register,
     handleSubmit,
     reset,
     setValue,
     formState: { errors, isSubmitting },
-  } = useForm<BookingPayload>({ defaultValues: { unit: "Acres", tankMixRequired: "No" } });
+  } = useForm<BookingPayload>({ defaultValues: { unit: "Acres", tankMixRequired: "No", serviceType: "Standard" } });
   const [done, setDone] = useState<{ id: string } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [locLoading, setLocLoading] = useState(false);
   const [mapPos, setMapPos] = useState<{ lat: number; lng: number } | null>(null);
+
+  const unitOptions = [
+    { value: "Acres", label: t("unit_acres") },
+    { value: "Cent", label: t("unit_cents") },
+    { value: "Hectare", label: t("unit_hectare") },
+    { value: "Tank", label: t("unit_tank") },
+  ];
 
   useEffect(() => {
     if (!open) return;
@@ -128,7 +135,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
                   Vayal Vimani
                 </div>
                 <h3 className="font-display text-xl font-extrabold text-foreground">
-                  Book a Drone Spray
+                  {t("booking_title")}
                 </h3>
               </div>
               <button
@@ -145,35 +152,35 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-6 py-6">
                 <Row>
-                  <Field label="Farmer Name *" error={errors.farmerName?.message}>
+                  <Field label={t("booking_name")} error={errors.farmerName?.message}>
                     <input
-                      {...register("farmerName", { required: "Required" })}
+                      {...register("farmerName", { required: t("validation_required") })}
                       className={inp}
-                      placeholder="Your full name"
+                      placeholder={t("booking_name_placeholder")}
                     />
                   </Field>
-                  <Field label="Phone Number *" error={errors.phone?.message}>
+                  <Field label={t("booking_phone")} error={errors.phone?.message}>
                     <input
                       type="tel"
                       inputMode="numeric"
                       {...register("phone", {
-                        required: "Required",
+                        required: t("validation_required"),
                         pattern: {
                           value: /^[6-9]\d{9}$/,
-                          message: "Enter a valid 10-digit number",
+                          message: t("validation_phone"),
                         },
                       })}
                       className={inp}
-                      placeholder="10-digit mobile"
+                      placeholder={t("booking_phone_placeholder")}
                     />
                   </Field>
                 </Row>
 
-                <Field label="Email (optional)" error={errors.email?.message}>
+                <Field label={t("booking_email")} error={errors.email?.message}>
                   <input
                     type="email"
                     {...register("email", {
-                      pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid email" },
+                      pattern: { value: /^\S+@\S+\.\S+$/, message: t("validation_email") },
                     })}
                     className={inp}
                     placeholder="you@example.com"
@@ -181,7 +188,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
                 </Field>
 
                 <div className="flex items-center justify-between border-b border-border/50 pb-2">
-                  <h4 className="text-sm font-bold text-foreground">Farm Location</h4>
+                  <h4 className="text-sm font-bold text-foreground">{t("booking_location")}</h4>
                   <button
                     type="button"
                     onClick={handleUseLocation}
@@ -193,100 +200,111 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
                     ) : (
                       <MapPin className="h-3.5 w-3.5" />
                     )}
-                    Use Current Location
+                    {t("booking_use_location")}
                   </button>
                 </div>
 
                 {mapPos && (
                   <div className="mt-2">
                     <p className="mb-2 text-xs text-muted-foreground">
-                      Tap on the map to adjust your farm location manually.
+                      {t("booking_map_tip")}
                     </p>
                     <LocationPicker lat={mapPos.lat} lng={mapPos.lng} onChange={handleMapChange} />
                   </div>
                 )}
 
                 <Row>
-                  <Field label="Village *" error={errors.village?.message}>
-                    <input {...register("village", { required: "Required" })} className={inp} />
+                  <Field label={t("booking_village")} error={errors.village?.message}>
+                    <input {...register("village", { required: t("validation_required") })} className={inp} />
                   </Field>
-                  <Field label="Taluk *" error={errors.taluk?.message}>
-                    <input {...register("taluk", { required: "Required" })} className={inp} />
+                  <Field label={t("booking_taluk")} error={errors.taluk?.message}>
+                    <input {...register("taluk", { required: t("validation_required") })} className={inp} />
                   </Field>
-                  <Field label="District *" error={errors.district?.message}>
-                    <input {...register("district", { required: "Required" })} className={inp} />
+                  <Field label={t("booking_district")} error={errors.district?.message}>
+                    <input {...register("district", { required: t("validation_required") })} className={inp} />
                   </Field>
                 </Row>
 
-                <Field label="Farm Address *" error={errors.farmAddress?.message}>
+                <Field label={t("booking_farm_address")} error={errors.farmAddress?.message}>
                   <textarea
-                    {...register("farmAddress", { required: "Required" })}
+                    {...register("farmAddress", { required: t("validation_required") })}
                     rows={2}
                     className={inp}
-                    placeholder="Landmark, survey no., directions"
+                    placeholder={t("booking_address_placeholder")}
                   />
                 </Field>
 
                 <Row>
-                  <Field label="Crop Type *" error={errors.cropType?.message}>
+                  <Field label={t("booking_crop_type")} error={errors.cropType?.message}>
                     <input
-                      {...register("cropType", { required: "Required" })}
+                      {...register("cropType", { required: t("validation_required") })}
                       className={inp}
-                      placeholder="Paddy, Sugarcane…"
+                      placeholder={t("booking_crop_placeholder")}
                     />
                   </Field>
-                  <Field label="Farm Area *" error={errors.farmArea?.message}>
+                  <Field label={t("booking_farm_area")} error={errors.farmArea?.message}>
                     <input
                       type="number"
                       step="0.1"
                       min="0"
-                      {...register("farmArea", { required: "Required" })}
+                      {...register("farmArea", { required: t("validation_required") })}
                       className={inp}
                       placeholder="e.g. 2.5"
                     />
                   </Field>
-                  <Field label="Unit *">
+                  <Field label={t("booking_unit")}>
                     <select {...register("unit", { required: true })} className={inp}>
-                      {UNITS.map((u) => (
-                        <option key={u}>{u}</option>
+                      {unitOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
                       ))}
                     </select>
                   </Field>
                 </Row>
 
                 <Row>
-                  <Field label="Tank Mix Required *">
-                    <select {...register("tankMixRequired", { required: true })} className={inp}>
-                      <option>No</option>
-                      <option>Yes</option>
+                  <Field label={t("booking_service_type")}>
+                    <select {...register("serviceType")} className={inp}>
+                      <option value="Standard">{t("service_type_standard")}</option>
+                      <option value="Precision">{t("service_type_precision")}</option>
                     </select>
                   </Field>
-                  <Field label="Preferred Date *" error={errors.preferredDate?.message}>
+                  <Field label={t("booking_tank_mix")}>
+                    <select {...register("tankMixRequired", { required: true })} className={inp}>
+                      <option value="No">{t("option_no")}</option>
+                      <option value="Yes">{t("option_yes")}</option>
+                    </select>
+                  </Field>
+                  <Field label={t("booking_date")} error={errors.preferredDate?.message}>
                     <input
                       type="date"
                       min={today()}
                       {...register("preferredDate", {
-                        required: "Required",
-                        validate: (v) => v >= today() || "Date cannot be in the past",
+                        required: t("validation_required"),
+                        validate: (v) => v >= today() || t("validation_date"),
                       })}
-                      className={inp}
-                    />
-                  </Field>
-                  <Field label="Preferred Time *" error={errors.preferredTime?.message}>
-                    <input
-                      type="time"
-                      {...register("preferredTime", { required: "Required" })}
                       className={inp}
                     />
                   </Field>
                 </Row>
 
-                <Field label="Additional Notes">
+                <Row>
+                  <Field label={t("booking_time")} error={errors.preferredTime?.message}>
+                    <input
+                      type="time"
+                      {...register("preferredTime", { required: t("validation_required") })}
+                      className={inp}
+                    />
+                  </Field>
+                </Row>
+
+                <Field label={t("booking_notes")}>
                   <textarea
                     {...register("notes")}
                     rows={2}
                     className={inp}
-                    placeholder="Anything our pilot should know"
+                    placeholder={t("booking_notes_placeholder")}
                   />
                 </Field>
 
@@ -311,14 +329,14 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" /> Submitting…
+                      <Loader2 className="h-4 w-4 animate-spin" /> {t("booking_submitting")}
                     </>
                   ) : (
-                    "Confirm Booking"
+                    t("booking_confirm")
                   )}
                 </button>
                 <p className="text-center text-xs text-muted-foreground">
-                  By submitting, you agree to be contacted by our team.
+                  {t("booking_consent")}
                 </p>
               </form>
             )}
@@ -355,6 +373,7 @@ function Field({
 
 function Success({ id, onClose }: { id: string; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
+  const { t } = useLanguage();
   const copy = async () => {
     await navigator.clipboard.writeText(id);
     setCopied(true);
@@ -375,21 +394,21 @@ function Success({ id, onClose }: { id: string; onClose: () => void }) {
         <CheckCircle2 className="h-12 w-12" />
       </motion.div>
       <h3 className="mt-5 font-display text-2xl font-extrabold text-foreground">
-        Booking confirmed!
+        {t("success_title")}
       </h3>
       <p className="mt-2 text-sm text-muted-foreground">
-        Our team will call you shortly to confirm the slot.
+        {t("success_desc")}
       </p>
       <div className="mx-auto mt-6 max-w-xs rounded-2xl border border-border bg-cream p-4">
         <div className="text-xs font-semibold uppercase tracking-widest text-primary">
-          Your Booking ID
+          {t("success_id")}
         </div>
         <div className="mt-1 font-mono text-2xl font-extrabold text-foreground">{id}</div>
         <button
           onClick={copy}
           className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground"
         >
-          <CopyCheck className="h-3.5 w-3.5" /> {copied ? "Copied" : "Copy ID"}
+          <CopyCheck className="h-3.5 w-3.5" /> {copied ? t("copied") : t("copy_id")}
         </button>
       </div>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -397,13 +416,13 @@ function Success({ id, onClose }: { id: string; onClose: () => void }) {
           href="tel:+918667676987"
           className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold"
         >
-          <Phone className="h-4 w-4" /> Call Us
+          <Phone className="h-4 w-4" /> {t("success_call")}
         </a>
         <button
           onClick={onClose}
           className="btn-primary rounded-full px-6 py-2.5 text-sm font-semibold"
         >
-          Done
+          {t("success_done")}
         </button>
       </div>
     </motion.div>
