@@ -74,17 +74,11 @@ export function HeroSlider({ onBook }: { onBook: () => void }) {
             </h1>
             <p className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">{s.sub}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#services"
-                className="btn-accent inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold sm:text-base"
-              >
-                {t("hero_btn_services")} <ArrowRight className="h-4 w-4" />
-              </a>
               <button
                 onClick={onBook}
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 sm:text-base"
+                className="btn-accent inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold sm:text-base"
               >
-                {t("hero_btn_book")}
+                {t("hero_btn_book")} <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </motion.div>

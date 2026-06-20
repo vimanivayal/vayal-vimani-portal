@@ -1,4 +1,4 @@
-import { Leaf, Mail, Phone, MapPin } from "lucide-react";
+import { Leaf, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { useLanguage } from "../lib/i18n";
 
 export function Footer() {
@@ -41,10 +41,27 @@ export function Footer() {
           </h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li className="flex items-center gap-2">
-              <Phone className="h-4 w-4" /> +91 86676 76987
+              <Phone className="h-4 w-4" />
+              <a href="tel:+918667676987" className="hover:text-accent">
+                +91 86676 76987
+              </a>
             </li>
             <li className="flex items-center gap-2">
-              <Mail className="h-4 w-4" /> vimanivayal@gmail.com
+              <MessageCircle className="h-4 w-4 text-[#25D366]" />
+              <a
+                href="https://wa.me/918667676987"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent"
+              >
+                WhatsApp Chat
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <Mail className="h-4 w-4" />
+              <a href="mailto:vimanivayal@gmail.com" className="hover:text-accent">
+                vimanivayal@gmail.com
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <MapPin className="h-4 w-4" /> Tamil Nadu, India

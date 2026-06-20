@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
-import { X, CheckCircle2, Loader2, CopyCheck, Phone, MapPin } from "lucide-react";
+import { X, CheckCircle2, Loader2, CopyCheck, Phone, MapPin, MessageCircle } from "lucide-react";
 import { submitBooking, type BookingPayload } from "@/lib/booking";
 import { LocationPicker } from "./LocationPicker";
 import { useLanguage } from "../lib/i18n";
@@ -417,6 +417,14 @@ function Success({ id, onClose }: { id: string; onClose: () => void }) {
           className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold"
         >
           <Phone className="h-4 w-4" /> {t("success_call")}
+        </a>
+        <a
+          href="https://wa.me/918667676987"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-[#25D366] bg-green-50/30 hover:bg-green-50 px-5 py-2.5 text-sm font-semibold text-green-600 transition"
+        >
+          <MessageCircle className="h-4 w-4 text-[#25D366]" /> WhatsApp
         </a>
         <button
           onClick={onClose}
