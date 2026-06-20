@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { X, CheckCircle2, Loader2, CopyCheck, Phone, MapPin, MessageCircle } from "lucide-react";
 import { submitBooking, type BookingPayload } from "@/lib/booking";
-import { LocationPicker } from "./LocationPicker";
 import { useLanguage } from "../lib/i18n";
+
+const LocationPicker = lazy(() =>
+  import("./LocationPicker").then((mod) => ({ default: mod.LocationPicker }))
+);
 
 const today = () => {
   const d = new Date();
@@ -25,6 +28,11 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
   const [err, setErr] = useState<string | null>(null);
   const [locLoading, setLocLoading] = useState(false);
   const [mapPos, setMapPos] = useState<{ lat: number; lng: number } | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const unitOptions = [
     { value: "Acres", label: t("unit_acres") },
@@ -204,12 +212,14 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
                   </button>
                 </div>
 
-                {mapPos && (
+                {isMounted && mapPos && (
                   <div className="mt-2">
                     <p className="mb-2 text-xs text-muted-foreground">
                       {t("booking_map_tip")}
                     </p>
-                    <LocationPicker lat={mapPos.lat} lng={mapPos.lng} onChange={handleMapChange} />
+                    <Suspense fallback={<div className="h-[250px] w-full bg-muted flex items-center justify-center rounded-lg border border-border text-xs text-muted-foreground">Loading map...</div>}>
+                      <LocationPicker lat={mapPos.lat} lng={mapPos.lng} onChange={handleMapChange} />
+                    </Suspense>
                   </div>
                 )}
 
