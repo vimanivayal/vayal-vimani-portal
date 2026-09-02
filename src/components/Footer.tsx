@@ -1,6 +1,6 @@
 import { Leaf, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useLanguage } from "../lib/i18n";
-
 export function Footer() {
   const { t } = useLanguage();
 
@@ -24,14 +24,29 @@ export function Footer() {
           </h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <a href="#about" className="hover:text-accent">
+              <a href="/#about" className="hover:text-accent">
                 {t("nav_about")}
               </a>
             </li>
             <li>
-              <a href="#services" className="hover:text-accent">
+              <a href="/#services" className="hover:text-accent">
                 {t("nav_services")}
               </a>
+            </li>
+            <li>
+              <Link to="/terms-and-conditions" className="hover:text-accent">
+                Terms & Conditions
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacy-policy" className="hover:text-accent">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/refund-policy" className="hover:text-accent">
+                Refund Policy
+              </Link>
             </li>
           </ul>
         </div>
