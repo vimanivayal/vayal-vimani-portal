@@ -7,6 +7,7 @@ export type TranslationKey =
   | "nav_about"
   | "nav_services"
   | "nav_book_now"
+  | "nav_vendor"
   | "hero_eyebrow_1"
   | "hero_title_1"
   | "hero_sub_1"
@@ -104,6 +105,7 @@ const translations: Record<Language, Record<TranslationKey, string>> = {
     nav_about: "About",
     nav_services: "Services",
     nav_book_now: "Book Now",
+    nav_vendor: "Become a Vendor",
     hero_eyebrow_1: "Precision Agriculture",
     hero_title_1: "Spray smarter. Grow stronger.",
     hero_sub_1: "On-demand drone spraying that saves up to 90% water and 50%+ pesticide. Precision farming at ₹500/acre.",
@@ -200,6 +202,7 @@ const translations: Record<Language, Record<TranslationKey, string>> = {
     nav_about: "எங்களைப் பற்றி",
     nav_services: "சேவைகள்",
     nav_book_now: "முன்பதிவு செய்ய",
+    nav_vendor: "விற்பனையாளராகுங்கள்",
     hero_eyebrow_1: "துல்லிய விவசாயம்",
     hero_title_1: "புத்திசாலித்தனமாக தெளிக்கவும். வலுவாக வளரவும்.",
     hero_sub_1: "தேவைக்கேற்ப ட்ரோன் தெளிப்பு, 90% வரை நீர் மற்றும் 50%+ பூச்சிக்கொல்லியைச் சேமிக்கிறது. துல்லிய விவசாயம் ஏக்கருக்கு ₹500.",

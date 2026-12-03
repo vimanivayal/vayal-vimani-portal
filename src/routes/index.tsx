@@ -30,7 +30,10 @@ function Home() {
   const [open, setOpen] = useState(false);
   return (
     <div className="min-h-screen bg-background">
-      <Navbar onBook={() => setOpen(true)} />
+      <Navbar
+        onBook={() => setOpen(true)}
+        onVendor={() => { window.location.href = "/vendor-onboarding"; }}
+      />
       <main>
         <HeroSlider onBook={() => setOpen(true)} />
         <About />

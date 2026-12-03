@@ -147,3 +147,86 @@
     box-shadow: var(--shadow-glow);
   }
 }
+
+@layer utilities {
+  .onboarding-page-surface form {
+    overscroll-behavior: contain;
+    scrollbar-color: rgb(255 255 255 / 28%) transparent;
+    scrollbar-width: thin;
+  }
+
+  .onboarding-page-surface form::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .onboarding-page-surface form::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .onboarding-page-surface form::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 28%);
+  }
+
+  .onboarding-page-surface .text-foreground {
+    color: #fff;
+  }
+
+  .onboarding-page-surface [class~="text-foreground/80"] {
+    color: rgb(255 255 255 / 90%);
+  }
+
+  .onboarding-page-surface .text-muted-foreground {
+    color: rgb(255 255 255 / 76%);
+  }
+
+  .onboarding-page-surface .text-primary {
+    color: #b7dc91;
+  }
+
+  .onboarding-page-surface .border-border {
+    border-color: rgb(255 255 255 / 24%);
+  }
+
+  .onboarding-page-surface .border-input {
+    border-color: rgb(25 58 39 / 20%);
+  }
+
+  .onboarding-page-surface .border-primary {
+    border-color: #b7dc91;
+  }
+
+  .onboarding-page-surface .bg-muted {
+    background-color: #f5f7ef;
+    color: #193a27;
+  }
+
+  .onboarding-page-surface [class~="bg-white/70"] {
+    background-color: rgb(255 255 255 / 9%);
+  }
+
+  .onboarding-page-surface .text-destructive {
+    color: #ffc9c1;
+  }
+
+  .onboarding-page-surface input.text-foreground,
+  .onboarding-page-surface select.text-foreground,
+  .onboarding-page-surface textarea.text-foreground {
+    color: var(--color-foreground);
+  }
+}
+
+/* Vendor onboarding: highlight invalid fields. Unlayered so it wins over utilities. */
+.vendor-field-invalid :is(input:not([type="file"]), select, textarea),
+.vendor-field-invalid [data-input-group] {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--destructive) 70%, transparent);
+}
+
+.vendor-field-invalid [data-input-group] input {
+  box-shadow: none;
+}
+
+.vendor-field-invalid [data-input-group] input {
+  border-color: transparent;
+}
